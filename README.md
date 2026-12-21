@@ -1,8 +1,8 @@
 # Chess
 
-Ein Schachprogramm in Java, das ich in zwei Versionen entwickelt habe: zuerst mit einem selbst programmierten Computergegner, danach als Neuaufbau mit Anbindung an die Schach-Engine Stockfish.
+Ein Schachprogramm in Java, das ich in zwei Versionen entwickelt habe: zuerst mit einem eigenen Computergegner, danach als Neuaufbau mit Anbindung an die Schach-Engine Stockfish.
 
-**Selbst entwickelt · Java (Swing) · August 2023 bis April 2024**
+**Java (Swing) · August 2023 bis April 2024 · mit KI-Unterstützung entwickelt**
 
 ## Version 1 – eigene Schach-KI (`src/`)
 

@@ -2,7 +2,12 @@
 
 Ein Schachprogramm in Java, das ich in zwei Versionen entwickelt habe: zuerst mit einem eigenen Computergegner, danach als Neuaufbau mit Anbindung an die Schach-Engine Stockfish.
 
-**Java (Swing) · August 2023 bis April 2024 · mit KI-Unterstützung entwickelt**
+| Version | Zeitraum | Entwicklung |
+|---|---|---|
+| Version 1: eigene Schach-KI | 2022 bis 2023 | selbst entwickelt, ohne KI-Hilfe |
+| Version 2: Chess 2.0 mit Stockfish | 2023 bis 2024 | mit KI-Unterstützung |
+
+**Java (Swing)**
 
 ## Version 1 – eigene Schach-KI (`src/`)
 

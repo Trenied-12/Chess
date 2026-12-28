@@ -24,6 +24,8 @@ Ein Schachprogramm in Java, das ich in zwei Versionen entwickelt habe: zuerst mi
 - Spielen gegen den Computer oder gegen einen anderen Menschen, einstellbare Spielstärke
 - Eigene Startstellungen aufbauen, Anzeige des besten Zugs, Dialog für die Bauernumwandlung
 
+Version 2 lässt sich derzeit nicht starten. Beim Start erwartet das Programm die Datei `Chess_2.0_Res.zip` mit den Figurenbildern und der Stockfish-Engine im Download-Ordner, und diese Datei ist nicht im Repository enthalten. Der Quellcode lässt sich trotzdem kompilieren und lesen.
+
 ## Starten (Version 1)
 
 Voraussetzung: Java 16 oder neuer.

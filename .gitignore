@@ -1,3 +1,4 @@
 bin/
 *.class
 .settings/
+chess-2.0/res/Chess_2.0_Res/engine/

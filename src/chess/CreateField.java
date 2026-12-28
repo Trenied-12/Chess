@@ -34,7 +34,7 @@ import javax.swing.*;
 
 public class CreateField {
 	
-	public static String thisVersion = "1.9";
+	public static String thisVersion = "1.10";
 	
 	static boolean switchBool = true;
 	
@@ -2534,27 +2534,44 @@ public class CreateField {
 		String[] oB = OldFieldBuild.split(";");
 		String[] nB = newFieldBuild.split(";");
 		
-		int oldField[] = {0, 0};
-		int newField[] = {0, 0};
-		
-		for(int i = 0; i < oB.length; i ++) {
-			if(!oB[i].equals(nB[i])) {
-				
-				if(oB[i].equals(MovedFigure)) {
-					oldField[1] = i / 8 + 1;
-					oldField[0] = i % 8 + 1;
-				}
-				
-				if(nB[i].equals(MovedFigure)) {
-					newField[1] = i / 8 + 1;
-					newField[0] = i % 8 + 1;
-				}
+		// Bei der Rochade bewegen sich König und Turm, gezählt wird der Königszug
+		for(int i = 0; i < nB.length; i ++) {
+			if(nB[i].equals("BK") && !oB[i].equals("BK")) {
+				MovedFigure = "BK";
 			}
 		}
 		
-		//System.out.println(MovedFigure + ": " + oldField[0] + ", " + oldField[1] + " -> " + newField[0] + ", " + newField[1]); TODO
+		int newField[] = {0, 0};
 		
-		return MovedFigure;
+		for(int i = 0; i < oB.length; i ++) {
+			if(!oB[i].equals(nB[i]) && nB[i].equals(MovedFigure)) {
+				newField[1] = i / 8 + 1;
+				newField[0] = i % 8 + 1;
+			}
+		}
+		
+		if(newField[0] == 0) {
+			return MovedFigure;
+		}
+		
+		return getPieceLetter(MovedFigure) + setAlphabeticName(newField[0]) + newField[1];
+	}
+	
+	// Buchstabe der Figur in der Zugnotation (Bauer ohne Buchstabe)
+	public static String getPieceLetter(String PieceName) {
+		
+		if(PieceName.length() < 2) {
+			return "";
+		}
+		
+		switch(PieceName.charAt(1)) {
+		case 'T': return "R";
+		case 'H': return "N";
+		case 'R': return "B";
+		case 'Q': return "Q";
+		case 'K': return "K";
+		default: return "";
+		}
 	}
 	
 	public static int[][] ChessAlMoves() {
@@ -3384,26 +3401,26 @@ public class CreateField {
 		}
 		
 		if(Obj==WhiteTower1||Obj==WhiteTower2) {
-			return "R;";
+			return "R";
 		}
 		
 		if(Obj==WhiteHorse1||Obj==WhiteHorse2) {
-			return "K;";
+			return "N";
 		}
 
 		if(Obj==WhiteRunner1||Obj==WhiteRunner2) {
-			return "B;";
+			return "B";
 		}
 
 		if(Obj==WhiteQueen) {
-			return "Q;";
+			return "Q";
 		}
 
 		if(Obj==WhiteKing) {
-			return "K;";
+			return "K";
 		}
 		
-		return "?;";
+		return "?";
 		
 	}
 	
@@ -3752,76 +3769,42 @@ public class CreateField {
 		 	}
 	}
 	
+	// Spielt einen Sound ab. Ohne Soundausgabe läuft das Spiel einfach ohne Ton weiter.
+	public static void playSound(String FileName) {
+		
+		try {
+			AudioInputStream audioStr = AudioSystem.getAudioInputStream(new File("C:\\ProgramData\\Chess\\Sounds\\" + FileName));
+			Clip clip = AudioSystem.getClip();
+			clip.open(audioStr);
+			clip.start();
+		} catch (UnsupportedAudioFileException | IOException | LineUnavailableException | IllegalArgumentException e) {
+			System.err.println("Sound " + FileName + " konnte nicht abgespielt werden: " + e.getMessage());
+		}
+		
+	}
+	
 	public static void playPromote() throws UnsupportedAudioFileException, IOException, LineUnavailableException {
-
-		File audio = new File("C:\\ProgramData\\Chess\\Sounds\\promote.wav");
-		
-		AudioInputStream audioStr = AudioSystem.getAudioInputStream(audio);
-		Clip clip = AudioSystem.getClip();
-		clip.open(audioStr);
-		
-		clip.start();
-		
+		playSound("promote.wav");
 	}
 	
 	public static void playCheckmate() throws UnsupportedAudioFileException, IOException, LineUnavailableException {
-
-		File audio = new File("C:\\ProgramData\\Chess\\Sounds\\move-check.wav");
-		
-		AudioInputStream audioStr = AudioSystem.getAudioInputStream(audio);
-		Clip clip = AudioSystem.getClip();
-		clip.open(audioStr);
-		
-		clip.start();
-		
+		playSound("move-check.wav");
 	}
 	
 	public static void playInvalidMove() throws UnsupportedAudioFileException, IOException, LineUnavailableException {
-
-		File audio = new File("C:\\ProgramData\\Chess\\Sounds\\invalid-move.wav");
-		
-		AudioInputStream audioStr = AudioSystem.getAudioInputStream(audio);
-		Clip clip = AudioSystem.getClip();
-		clip.open(audioStr);
-		
-		clip.start();
-		
+		playSound("invalid-move.wav");
 	}
 	
 	public static void playCastle() throws UnsupportedAudioFileException, IOException, LineUnavailableException {
-
-		File audio = new File("C:\\ProgramData\\Chess\\Sounds\\castle.wav");
-		
-		AudioInputStream audioStr = AudioSystem.getAudioInputStream(audio);
-		Clip clip = AudioSystem.getClip();
-		clip.open(audioStr);
-		
-		clip.start();
-		
+		playSound("castle.wav");
 	}
 	
 	public static void playFigureKilled() throws UnsupportedAudioFileException, IOException, LineUnavailableException {
-
-		File audio = new File("C:\\ProgramData\\Chess\\Sounds\\figure-killed.wav");
-		
-		AudioInputStream audioStr = AudioSystem.getAudioInputStream(audio);
-		Clip clip = AudioSystem.getClip();
-		clip.open(audioStr);
-		
-		clip.start();
-		
+		playSound("figure-killed.wav");
 	}
 	
 	public static void playFigureMoved() throws UnsupportedAudioFileException, IOException, LineUnavailableException {
-		
-		File audio = new File("C:\\ProgramData\\Chess\\Sounds\\figure-moved.wav");
-		
-		AudioInputStream audioStr = AudioSystem.getAudioInputStream(audio);
-		Clip clip = AudioSystem.getClip();
-		clip.open(audioStr);
-		
-		clip.start();
-		
+		playSound("figure-moved.wav");
 	}
 	
 	public static void loadFigures() {

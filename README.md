@@ -16,6 +16,8 @@ Ein Schachprogramm in Java, das ich in zwei Versionen entwickelt habe: zuerst mi
 - Bedenkzeit-Anzeige, Soundeffekte, Speichern von Einstellungen
 - Automatische Updates: neue Versionen werden aus diesem Repository geladen
 
+Version 1.10 (2026) behebt zwei Fehler: Die Zugliste zeigte die Züge des Computers als interne Figuren-ID an (zum Beispiel „BF2“ statt „e5“), und auf einem PC ohne Soundausgabe wurde der Zug abgebrochen. Diese beiden Korrekturen sind mit KI-Hilfe entstanden.
+
 ## Version 2 – Chess 2.0 mit Stockfish (`chess-2.0/`)
 
 - Neu aufgebaute Programmstruktur (`system`, `gui`, `bot`)
@@ -24,17 +26,31 @@ Ein Schachprogramm in Java, das ich in zwei Versionen entwickelt habe: zuerst mi
 - Spielen gegen den Computer oder gegen einen anderen Menschen, einstellbare Spielstärke
 - Eigene Startstellungen aufbauen, Anzeige des besten Zugs, Dialog für die Bauernumwandlung
 
-Version 2 lässt sich derzeit nicht starten. Beim Start erwartet das Programm die Datei `Chess_2.0_Res.zip` mit den Figurenbildern und der Stockfish-Engine im Download-Ordner, und diese Datei ist nicht im Repository enthalten. Der Quellcode lässt sich trotzdem kompilieren und lesen.
+Beim ersten Start entpackt das Programm die Datei `Chess_2.0_Res.zip` aus dem Download-Ordner nach `C:\ProgramData\Chess_2.0_Res`. Sie enthält die Figurenbilder (dieselben wie in Version 1) und die Stockfish-Engine.
 
 ## Starten (Version 1)
 
 Voraussetzung: Java 16 oder neuer.
 
 ```
-java -jar Chess_1.9.jar
+java -jar Chess_1.10.jar
 ```
 
 Beim ersten Start lädt das Programm die Figurenbilder (`Chess.zip`) herunter.
+
+## Starten (Version 2)
+
+Voraussetzung: Windows und Java 16 oder neuer. Die Befehle sind für PowerShell und werden im Hauptordner des Repositorys ausgeführt.
+
+1. Stockfish für Windows von [stockfishchess.org](https://stockfishchess.org/download/) herunterladen. Stockfish ist nicht im Repository enthalten, weil es unter der GPL steht.
+2. In `chess-2.0\res\Chess_2.0_Res` neben dem Ordner `images` (dort liegen schon die Figurenbilder) einen Ordner `engine` anlegen und die Stockfish-Datei (zum Beispiel `stockfish-windows-x86-64-avx2.exe`) darin als `chessEngine.exe` speichern.
+3. Ressourcen packen, kompilieren und starten:
+
+```powershell
+Compress-Archive -Path chess-2.0\res\Chess_2.0_Res -DestinationPath $HOME\Downloads\Chess_2.0_Res.zip
+javac -d chess-2.0\bin (Get-ChildItem -Recurse chess-2.0\src -Filter *.java).FullName
+java -cp chess-2.0\bin system.Main
+```
 
 ## Rückblick
 
